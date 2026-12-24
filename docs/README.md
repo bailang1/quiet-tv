@@ -17,6 +17,7 @@
 - [应用内更新 / In-app updates](UPDATES.md)
 - [版本、签名与归档 / Versioning and archives](VERSIONING.md)
 - [工作目录、ADB 与模拟器细则](DEVELOPMENT.md)：按任务读取存储、连接排查及验收要求。
+- [Fork 分支与上游同步](UPSTREAM_SYNC.md)：本 fork 的 main / feat/my 约定与上游快进流程（本地维护）。
 - 第三方许可：[中文](../THIRD_PARTY_NOTICES.md) / [English](../THIRD_PARTY_NOTICES.en.md) · [素材来源 / Image provenance](assets/README.md)
 
 ## 目录与协作 / Layout and collaboration
@@ -25,7 +26,7 @@
 | --- | --- |
 | [app/src/main](../app/src/main/) | Android 生产源码、资源与许可证 / Production code, resources and licenses |
 | [phone-web](../phone-web/) | 随电视 APK 发布的扫码设置网页 / Phone settings bundled with the TV APK |
-| [skills/quiet-tv-switch](../skills/quiet-tv-switch/) | 电脑 AI 安装、维护和恢复入口 / Desktop AI setup, maintenance and recovery |
+| [skills/quiet-tv-switch](../skills/quiet-tv-switch/) | 电脑 AI 安装、维护和恢复入口 / Desktop AI setup, maintenance and recovery（DSH 入口：`.dsh/skills/quiet-tv-switch/`） |
 | [home-proxy](../home-proxy/) | HOME 请求的可选中转组件 / Optional HOME request relay |
 | [coocaa-home-shim](../coocaa-home-shim/) | 酷开 HOME 兼容组件 / Coocaa HOME compatibility component |
 | [xiaomi-home-helper](../xiaomi-home-helper/) | 历史小米 HOME 兼容助手 / Legacy Xiaomi HOME helper |

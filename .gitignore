@@ -146,6 +146,7 @@ __pycache__/
 !/docs/APP_MANAGEMENT.md
 !/docs/VERSIONING.md
 !/docs/DEVELOPMENT.md
+!/docs/UPSTREAM_SYNC.md
 !/docs/PHOSPHOR-LICENSE.txt
 !/docs/assets/
 /docs/assets/*

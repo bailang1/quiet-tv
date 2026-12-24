@@ -60,3 +60,12 @@
 | ADB 连接或电脑端服务排查 | [ADB 连接与电脑端服务](docs/DEVELOPMENT.md#adb-连接与电脑端服务) |
 | 电视安装、接管、维护、升级或恢复 | [设备操作统一入口](docs/AGENT.md) |
 | APK 构建、归档或发布 | [版本与发布规则](docs/VERSIONING.md) |
+
+## Fork 分支与上游同步（本地维护）
+
+- 本仓库是 [BeatsAD/quiet-tv](https://github.com/BeatsAD/quiet-tv) 的 fork：`upstream` 为上游，`origin` 为本 fork（bailang1/quiet-tv）。
+- `main` 只镜像 `upstream/main`（只做 `--ff-only` 快进）；本地改动一律提交到 `feat/my`（跟踪 `origin/feat/my`）；新任务分支从本地 `main` 拉出，完成后合入 `feat/my`。
+- 同步上游：`git fetch upstream` → `git checkout main && git merge --ff-only upstream/main && git push origin main` → `git checkout feat/my && git rebase main` → `git push --force-with-lease origin feat/my`。
+- 冲突优先采用上游实现，本地改动跟在其后、尽量小而集中成块；不向 upstream 推送，不改写上游历史。
+- 本 fork 的 `origin main` 是上游镜像，正常同步不受下文"不直接推送本地 main"约束（该条针对上游项目）。
+- 详则与 DSH skill 入口见 [上游同步](docs/UPSTREAM_SYNC.md)。
