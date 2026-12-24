@@ -1809,6 +1809,13 @@ final class WallpaperController implements GlassStyle.Listener {
         if(picker==null)showPicker(id,entry.video());
         else {dynamicTab=entry.video();refreshCards(id,true);}
     }
+    void applyImported(String id){
+        WallpaperCatalog.Entry entry=id==null?null:store.entry(id);
+        if(entry==null)return;
+        preview=id;dynamicTab=entry.video();
+        if(picker!=null)refreshCards(id,true);
+        applySelected();
+    }
     void showPicker(){
         WallpaperCatalog state=store.snapshot();
         showPicker(state.current,state.dynamic());

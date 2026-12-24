@@ -1409,7 +1409,7 @@ public final class HomeActivity extends androidx.activity.ComponentActivity {
                 }
             }
         }
-        if(request==WallpaperFilesActivity.REQUEST&&result==Activity.RESULT_OK&&data!=null&&wallpapers!=null)getWindow().getDecorView().post(()->{if(!isFinishing()&&!UiCompat.destroyed(this))wallpapers.imported(data.getStringExtra("wallpaper"));});
+        if(request==WallpaperFilesActivity.REQUEST&&result==Activity.RESULT_OK&&data!=null&&wallpapers!=null)getWindow().getDecorView().post(()->{if(!isFinishing()&&!UiCompat.destroyed(this))if(data.getBooleanExtra("apply",false))wallpapers.applyImported(data.getStringExtra("wallpaper"));else wallpapers.imported(data.getStringExtra("wallpaper"));});
     }
     public void handleBack(){
         cancelInputWork();

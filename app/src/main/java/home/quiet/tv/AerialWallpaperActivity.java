@@ -232,7 +232,7 @@ public final class AerialWallpaperActivity extends androidx.activity.ComponentAc
                             safeName(film.label) + ".mov", true, () -> !closed && !cancelled, "source=aerial");
                     runOnUiThread(() -> {
                         if (!closed) {
-                            setResult(RESULT_OK, new Intent().putExtra("wallpaper", entry.id));
+                            setResult(RESULT_OK, new Intent().putExtra("wallpaper", entry.id).putExtra("apply", true));
                             finish();
                         }
                     });
