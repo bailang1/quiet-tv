@@ -179,7 +179,7 @@ tasks.register('bundleBootAdRules', Exec) {
     outputs.file(output)
     workingDir '../scripts'
     commandLine 'python3', '-B', '-c',
-        'import json, sys; from pathlib import Path; from boot_ads import bundled_settings; p = Path(sys.argv[1]); data = bundled_settings(); p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(data), encoding="utf-8")',
+        'import json, sys; from pathlib import Path; from boot_ads import bundled_settings; p = Path(sys.argv[1]); data = bundled_settings(); p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(data), encoding=\'utf-8\')',
         output.get().asFile
 }
 tasks.named('preBuild').configure { dependsOn 'bundleBootAdRules' }

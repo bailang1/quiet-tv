@@ -2,7 +2,10 @@
 """Reusable build directories and a read-only worktree/storage report (macOS/Linux)."""
 import argparse
 from contextlib import contextmanager
-import fcntl
+try:
+    import fcntl
+except ImportError:  # Windows has no fcntl; builds there run without the advisory lock
+    fcntl = None
 import json
 from pathlib import Path
 import re
@@ -30,7 +33,8 @@ def build_workspace(root, namespace, configuration):
     # Keep the lock file: unlinking it would let another process lock a different inode.
     with (parent / (configuration + '.lock')).open('a') as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if fcntl is not None:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise RuntimeError('同一配置已有构建运行，请等其完成再重试：' + configuration) from None
         destination = parent / configuration
