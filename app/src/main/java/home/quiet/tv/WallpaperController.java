@@ -47,7 +47,7 @@ final class WallpaperController implements GlassStyle.Listener {
     private boolean temporaryWeather,temporaryDayNight;
     private final WallpaperBackdropCache backdropCache;
     private final WallpaperUploadPanel uploads;
-    private TextView soundToggle,volumeButton,localFile,applySaver,saverTime,saverWeather;
+    private TextView soundToggle,volumeButton,aerialFile,localFile,applySaver,saverTime,saverWeather;
     private final Map<Integer,TextView> saverWaits=new LinkedHashMap<>();
     private ScreensaverSettings toolbarSaver;
     private final DailyWallpaperController daily;
@@ -1833,9 +1833,10 @@ final class WallpaperController implements GlassStyle.Listener {
         dynamicToggle=button("",false,this::toggleVideo);header.addView(dynamicToggle);
         soundToggle=button("",false,()->runSaved(()->{store.sound(!store.snapshot().sound);updateVideoVolume();}));header.addView(soundToggle);
         volumeButton=button("",false,this::showVolume);header.addView(volumeButton);
+        aerialFile=button(tr("在线视频","Aerial video"),false,()->{picker.dismiss();activity.startActivityForResult(new android.content.Intent(activity,AerialWallpaperActivity.class),WallpaperFilesActivity.REQUEST);});header.addView(aerialFile);gap(header,8);
         localFile=button(tr("本地 / U盘","Files / USB"),false,()->{picker.dismiss();activity.startActivityForResult(new android.content.Intent(activity,WallpaperFilesActivity.class),WallpaperFilesActivity.REQUEST);});header.addView(localFile);
         gap(header,8);upload=button(tr("上传","Upload"),false,()->{daily.cancel();stopVideo();uploads.show(this::drawSheetBackground,id->{if(picker==null)return;if(id!=null&&store.snapshot().find(id)!=null){preview=id;dynamicTab=store.snapshot().find(id).video();}refreshCards(preview,true);});});ui.icon(upload,"upload");header.addView(upload);
-        heading.setSingleLine();heading.setEllipsize(android.text.TextUtils.TruncateAt.END);for(TextView control:new TextView[]{auto,dynamicToggle,soundToggle,volumeButton,localFile,upload})ui.toolbarSize(control);
+        heading.setSingleLine();heading.setEllipsize(android.text.TextUtils.TruncateAt.END);for(TextView control:new TextView[]{auto,dynamicToggle,soundToggle,volumeButton,aerialFile,localFile,upload})ui.toolbarSize(control);
         layout.addView(header);
         layout.addView(new View(activity),new LinearLayout.LayoutParams(1,0,1));
         actions=row();LinearLayout titles=new LinearLayout(activity);titles.setOrientation(LinearLayout.VERTICAL);title=label("",27);title.setSingleLine(true);title.setEllipsize(android.text.TextUtils.TruncateAt.END);titles.addView(title,new LinearLayout.LayoutParams(-1,-2));
@@ -2127,7 +2128,7 @@ final class WallpaperController implements GlassStyle.Listener {
         int count=state.count(dynamicTab);
         refreshRotationMenu(dynamicTab?state.videoRotationSeconds:state.imageRotationSeconds,rotating);
         auto.setText(tr("轮播：","Rotate: ")+rotationLabel(rotating?state.rotationSeconds:0));auto.setCompoundDrawables(null,null,ui.icon("chevron-down",12,WallpaperUi.INK),null);auto.setCompoundDrawablePadding(px(4));auto.setEnabled(count>=2);auto.setAlpha(count>=2?1:.4f);auto.setContentDescription(count<2?rotationUnavailable():auto.getText());
-        WallpaperUi.toolbarFocus(staticTab,videoTab,auto,dynamicToggle,soundToggle,volumeButton,localFile,upload);
+        WallpaperUi.toolbarFocus(staticTab,videoTab,auto,dynamicToggle,soundToggle,volumeButton,aerialFile,localFile,upload);
         selectionDetails(state);
     }
     private String rotationUnavailable(){
@@ -2140,7 +2141,7 @@ final class WallpaperController implements GlassStyle.Listener {
         int detailsGravity=entry==null?Gravity.CENTER:Gravity.TOP|Gravity.START;
         title.setGravity(detailsGravity);
         subtitle.setGravity(detailsGravity);
-        if(entry==null){title.setText(tr("还没有动态壁纸","No video wallpapers"));subtitle.setText(rotationUnavailable());subtitle.setVisibility(View.VISIBLE);for(TextView control:new TextView[]{staticTab,videoTab,dynamicToggle,soundToggle,localFile,upload})control.setNextFocusDownId(upload.getId());return;}
+        if(entry==null){title.setText(tr("还没有动态壁纸","No video wallpapers"));subtitle.setText(rotationUnavailable());subtitle.setVisibility(View.VISIBLE);for(TextView control:new TextView[]{staticTab,videoTab,dynamicToggle,soundToggle,aerialFile,localFile,upload})control.setNextFocusDownId(upload.getId());return;}
         title.setText(entry.label(chinese));boolean isDaily=WallpaperCatalog.DAILY.equals(preview);
         subtitle.setVisibility(isDaily||entry.custom()?View.VISIBLE:View.GONE);
         if(entry.custom()){
@@ -2164,7 +2165,7 @@ final class WallpaperController implements GlassStyle.Listener {
         highlight(card,true);highlighted=card;
         int lower=card.getId();
         for(TextView control:saverControls())control.setNextFocusUpId(lower);
-        for(TextView control:new TextView[]{auto,upload,staticTab,videoTab,dynamicToggle,soundToggle,volumeButton,localFile})control.setNextFocusDownId(lower);
+        for(TextView control:new TextView[]{auto,upload,staticTab,videoTab,dynamicToggle,soundToggle,volumeButton,aerialFile,localFile})control.setNextFocusDownId(lower);
     }
     private void confirmDelete(String id,int initiatingKey,long downTime){
         if(picker==null||confirmation!=null&&confirmation.isShowing())return;
